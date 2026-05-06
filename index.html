@@ -1,0 +1,1524 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>言い換え・語りかけ図鑑100</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf8f2;
+    --warm-white: #fffcf8;
+    --blush: #f5d8d0;
+    --blush-mid: #e8b4a8;
+    --blush-deep: #c47f72;
+    --sage: #d4e4d8;
+    --sage-mid: #9cbfa6;
+    --sage-deep: #5a8a68;
+    --sky: #d5e8f4;
+    --sky-mid: #8bbdd4;
+    --sky-deep: #3a7a9c;
+    --gold: #e8d5a0;
+    --gold-mid: #c8a84a;
+    --ink: #3a2e28;
+    --ink-light: #6b5a52;
+    --ink-muted: #9a8880;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    background-color: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    background: linear-gradient(145deg, #f5e8df 0%, #ede4f5 50%, #d8eade 100%);
+    padding: 52px 24px 44px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 20% 80%, rgba(245,216,208,0.6) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(212,228,216,0.6) 0%, transparent 60%);
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-block;
+    background: var(--blush-deep);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(22px, 5vw, 36px);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+  .hero h1 span { color: var(--blush-deep); }
+  .hero-sub {
+    font-size: 13px;
+    color: var(--ink-light);
+    line-height: 1.8;
+    max-width: 520px;
+    margin: 0 auto 24px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    display: block;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--blush-deep);
+  }
+  .stat-label { font-size: 11px; color: var(--ink-muted); letter-spacing: .05em; }
+
+  /* ── HOW TO USE ── */
+  .howto {
+    background: var(--warm-white);
+    border-left: 4px solid var(--blush-mid);
+    margin: 28px 20px 0;
+    border-radius: 0 12px 12px 0;
+    padding: 18px 20px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .howto-title { font-size: 12px; font-weight: 700; color: var(--blush-deep); letter-spacing: .08em; margin-bottom: 10px; }
+  .howto ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .howto li { font-size: 13px; color: var(--ink-light); line-height: 1.6; padding-left: 18px; position: relative; }
+  .howto li::before { content: '◦'; position: absolute; left: 0; color: var(--blush-mid); }
+
+  /* ── CONTROLS ── */
+  .controls {
+    max-width: 800px;
+    margin: 28px auto 0;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+  .search-wrap {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 10px 16px 10px 40px;
+    border: 1.5px solid #e0d8d0;
+    border-radius: 24px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 13px;
+    background: var(--warm-white);
+    color: var(--ink);
+    outline: none;
+    transition: border-color .2s;
+  }
+  .search-wrap input:focus { border-color: var(--blush-mid); }
+  .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; color: var(--ink-muted); pointer-events: none; }
+
+  .filter-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn {
+    padding: 7px 14px;
+    border: 1.5px solid #e0d8d0;
+    border-radius: 20px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    background: var(--warm-white);
+    color: var(--ink-light);
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: var(--blush-mid); color: var(--blush-deep); }
+  .filter-btn.active { background: var(--blush-deep); border-color: var(--blush-deep); color: #fff; }
+
+  .result-count {
+    font-size: 12px;
+    color: var(--ink-muted);
+    padding: 0 20px;
+    max-width: 800px;
+    margin: 12px auto 0;
+  }
+
+  /* ── CARD GRID ── */
+  .grid {
+    max-width: 800px;
+    margin: 20px auto 60px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  /* category section headers */
+  .section-header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .section-header-line { flex: 1; height: 1px; background: #e8ddd6; }
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-icon { font-size: 16px; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--warm-white);
+    border-radius: 16px;
+    padding: 18px 20px;
+    border: 1.5px solid #ede5de;
+    transition: transform .15s, box-shadow .15s, opacity .2s;
+    position: relative;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(100,60,40,.08); }
+  .card.hidden { display: none; }
+
+  .card-num {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-family: 'Noto Serif JP', serif;
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .card-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    padding: 2px 10px;
+    border-radius: 10px;
+    margin-bottom: 14px;
+  }
+
+  /* category colors */
+  .tag-hurry { background: #fde8d8; color: #c06030; }
+  .tag-iyaiya { background: #fde8ee; color: #b03060; }
+  .tag-fail { background: #e8f0fd; color: #3060b0; }
+  .tag-praise { background: #e8fde8; color: #2a8a40; }
+  .tag-emotion { background: #f5e8fd; color: #7030a0; }
+  .tag-trouble { background: #fdf5e8; color: #a06010; }
+  .tag-night { background: #e8eef8; color: #304880; }
+
+  .phrase-block {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: start;
+    gap: 12px;
+  }
+  .before-block, .after-block {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .phrase-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    color: var(--ink-muted);
+  }
+  .before-block .phrase-label { color: #c06060; }
+  .after-block .phrase-label { color: var(--sage-deep); }
+
+  .phrase-before {
+    font-size: 14px;
+    font-weight: 500;
+    color: #7a4040;
+    background: #fff0ee;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border-left: 3px solid #f0a090;
+    line-height: 1.6;
+  }
+  .phrase-after {
+    font-size: 14px;
+    font-weight: 500;
+    color: #2a5a38;
+    background: #f0faf2;
+    padding: 10px 13px;
+    border-radius: 10px;
+    border-left: 3px solid #80c090;
+    line-height: 1.6;
+  }
+
+  .arrow {
+    font-size: 20px;
+    color: var(--ink-muted);
+    padding-top: 22px;
+    flex-shrink: 0;
+  }
+
+  .card-note {
+    margin-top: 10px;
+    font-size: 11px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    padding: 6px 10px;
+    background: #faf7f4;
+    border-radius: 6px;
+  }
+
+  /* ── PRINT BUTTON ── */
+  .print-btn-wrap { text-align: center; margin: 0 20px 20px; }
+  .print-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    background: var(--blush-deep);
+    color: #fff;
+    border: none;
+    border-radius: 28px;
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 700;
+    letter-spacing: .04em;
+    transition: background .2s, transform .1s;
+  }
+  .print-btn:hover { background: #b06a5e; transform: translateY(-1px); }
+
+  /* ── NO RESULTS ── */
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--ink-muted);
+    font-size: 14px;
+    display: none;
+  }
+
+  /* ── PRINT STYLES ── */
+  @media print {
+    .controls, .howto, .print-btn-wrap, .hero-stats, .result-count { display: none !important; }
+    body { background: white; font-size: 11px; }
+    .hero { padding: 20px; background: white; }
+    .hero h1 { font-size: 20px; }
+    .hero-sub { display: none; }
+    .grid { gap: 8px; padding: 0 10px; margin-top: 10px; }
+    .card { padding: 10px 12px; break-inside: avoid; border: 1px solid #ddd; }
+    .card:hover { transform: none; box-shadow: none; }
+    .section-header { margin-top: 4px; }
+    .phrase-before, .phrase-after { padding: 6px 10px; font-size: 12px; }
+    .card-note { font-size: 10px; }
+  }
+
+  @media (max-width: 500px) {
+    .phrase-block { grid-template-columns: 1fr; }
+    .arrow { display: none; }
+    .before-block { margin-bottom: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">SPECIAL BONUS MATERIAL</div>
+    <h1>言い換え・語りかけ<span>図鑑100</span></h1>
+    <p class="hero-sub">
+      頭ではわかっている。でも、咄嗟には出てこない。<br>
+      キッチンやトイレに貼って、毎日目に入れるだけで<br>
+      「いつもの言葉」が自然と変わっていきます。
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">100</span><span class="stat-label">フレーズ収録</span></div>
+      <div class="stat"><span class="stat-num">7</span><span class="stat-label">シーン別カテゴリ</span></div>
+      <div class="stat"><span class="stat-num">5分</span><span class="stat-label">で今日から使える</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW TO USE -->
+<div class="howto">
+  <div class="howto-title">📌 使い方のコツ</div>
+  <ul>
+    <li>全部やろうとしない。「今週はこの3枚」と絞って冷蔵庫に貼る</li>
+    <li>できた言い換えはチェック（✓）をつけて達成感を見える化する</li>
+    <li>うまくいかない日は「また今日から」でOK。完璧にやる必要はない</li>
+    <li>カテゴリで絞り込んで印刷すると、貼り場所別に使い分けられる</li>
+  </ul>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="言葉で検索（例：早く、泣く、失敗…）">
+  </div>
+  <div class="filter-wrap">
+    <button class="filter-btn active" data-cat="all">すべて</button>
+    <button class="filter-btn" data-cat="hurry">急かす</button>
+    <button class="filter-btn" data-cat="iyaiya">イヤイヤ</button>
+    <button class="filter-btn" data-cat="fail">失敗</button>
+    <button class="filter-btn" data-cat="praise">褒める</button>
+    <button class="filter-btn" data-cat="emotion">感情爆発</button>
+    <button class="filter-btn" data-cat="trouble">きょうだい・友達</button>
+    <button class="filter-btn" data-cat="night">寝る前・日常</button>
+  </div>
+</div>
+<div class="result-count" id="resultCount">100件 表示中</div>
+
+<!-- PRINT BUTTON -->
+<div class="print-btn-wrap">
+  <button class="print-btn" onclick="window.print()">🖨 印刷する（貼って使う）</button>
+</div>
+
+<!-- CARD GRID -->
+<div class="grid" id="grid">
+
+  <!-- ────── カテゴリ1：急かす・指示する ────── -->
+  <div class="section-header" data-cat-header="hurry">
+    <div class="section-header-line"></div>
+    <div class="section-title"><span class="section-icon">⏰</span>急かす・指示する場面</div>
+    <div class="section-header-line"></div>
+  </div>
+
+  <div class="card" data-cat="hurry" data-num="1">
+    <div class="card-num">No.01</div>
+    <div class="card-tag tag-hurry">⏰ 急かす</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">早く！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">〇〇したら出発できるね。あと何が残ってる？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="hurry" data-num="2">
+    <div class="card-num">No.02</div>
+    <div class="card-tag tag-hurry">⏰ 急かす</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">何度言ったらわかるの！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">もう一回だけ、一緒に確認しよう</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="hurry" data-num="3">
+    <div class="card-num">No.03</div>
+    <div class="card-tag tag-hurry">⏰ 急かす</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">ちゃんとしなさい！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">どうしたらいいと思う？一緒に考えよう</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="hurry" data-num="4">
+    <div class="card-num">No.04</div>
+    <div class="card-tag tag-hurry">⏰ 急かす</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">グズグズしない！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">どこが難しい？手伝おうか？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="hurry" data-num="5">
+    <div class="card-num">No.05</div>
+    <div class="card-tag tag-hurry">⏰ 急かす</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">早く食べなさい</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">あと3口食べたら終わりにしていいよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="hurry" data-num="6">
+    <div class="card-num">No.06</div>
+    <div class="card-tag tag-hurry">⏰ 急かす</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">なんでできないの！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">どこでつまずいてる？教えて</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="hurry" data-num="7">
+    <div class="card-num">No.07</div>
+    <div class="card-tag tag-hurry">⏰ 急かす</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">さっさと片付けなさい</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">おもちゃ、どこから片付けようか？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="hurry" data-num="8">
+    <div class="card-num">No.08</div>
+    <div class="card-tag tag-hurry">⏰ 急かす</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">ほら、早く！遅刻するよ！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">あと5分で出るね。今何してる？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="hurry" data-num="9">
+    <div class="card-num">No.09</div>
+    <div class="card-tag tag-hurry">⏰ 急かす</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">うるさい！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">今ちょっと頭が痛いから、小さい声でお話しできる？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="hurry" data-num="10">
+    <div class="card-num">No.10</div>
+    <div class="card-tag tag-hurry">⏰ 急かす</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">また忘れたの？</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">次は覚えられるかな。一緒に確認しよう</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="hurry" data-num="11">
+    <div class="card-num">No.11</div>
+    <div class="card-tag tag-hurry">⏰ 急かす</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">静かにして！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">ここは小さい声の場所だよ。ひそひそ声でね</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="hurry" data-num="12">
+    <div class="card-num">No.12</div>
+    <div class="card-tag tag-hurry">⏰ 急かす</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">ほら、行くよ！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">出発するね。準備できたら手をつなごう</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="hurry" data-num="13">
+    <div class="card-num">No.13</div>
+    <div class="card-tag tag-hurry">⏰ 急かす</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">いい加減にして！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">今、〇〇が難しいんだね</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="hurry" data-num="14">
+    <div class="card-num">No.14</div>
+    <div class="card-tag tag-hurry">⏰ 急かす</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">そんなことしてどうするの</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">それをやりたかったんだね。どんな気持ちだった？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="hurry" data-num="15">
+    <div class="card-num">No.15</div>
+    <div class="card-tag tag-hurry">⏰ 急かす</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">もう！なんで！（感情爆発）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">（深呼吸して）びっくりしちゃった。どうしたか教えてくれる？</div></div>
+    </div>
+    <div class="card-note">💡 親自身が落ち着くために深呼吸1回。それが最初のステップ。</div>
+  </div>
+
+  <!-- ────── カテゴリ2：イヤイヤ・反抗 ────── -->
+  <div class="section-header" data-cat-header="iyaiya">
+    <div class="section-header-line"></div>
+    <div class="section-title"><span class="section-icon">😤</span>イヤイヤ・反抗場面</div>
+    <div class="section-header-line"></div>
+  </div>
+
+  <div class="card" data-cat="iyaiya" data-num="16">
+    <div class="card-num">No.16</div>
+    <div class="card-tag tag-iyaiya">😤 イヤイヤ</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">ダメ！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">〇〇と△△、どっちにする？</div></div>
+    </div>
+    <div class="card-note">💡 「A/B選択」の基本形。両方とも親が許容できる選択肢にする。</div>
+  </div>
+
+  <div class="card" data-cat="iyaiya" data-num="17">
+    <div class="card-num">No.17</div>
+    <div class="card-tag tag-iyaiya">😤 イヤイヤ</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">なんでイヤなの！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">イヤなんだね。何がイヤか、教えて？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="iyaiya" data-num="18">
+    <div class="card-num">No.18</div>
+    <div class="card-tag tag-iyaiya">😤 イヤイヤ</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">わがままを言わないの</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">〇〇したいんだね。今日はこれなんだけど、次は一緒に考えよう</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="iyaiya" data-num="19">
+    <div class="card-num">No.19</div>
+    <div class="card-tag tag-iyaiya">😤 イヤイヤ</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">泣いてもダメなものはダメ！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">悲しいね。でも今日は〇〇だよ。悲しい気持ちはわかるよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="iyaiya" data-num="20">
+    <div class="card-num">No.20</div>
+    <div class="card-tag tag-iyaiya">😤 イヤイヤ</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">じゃあもういい！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">今はちょっと難しいね。落ち着いたらまた話そう</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="iyaiya" data-num="21">
+    <div class="card-num">No.21</div>
+    <div class="card-tag tag-iyaiya">😤 イヤイヤ</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">なんでそんなこと言うの</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">その言葉、少し傷ついたな。どんな気持ちで言ったか教えて？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="iyaiya" data-num="22">
+    <div class="card-num">No.22</div>
+    <div class="card-tag tag-iyaiya">😤 イヤイヤ</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">こっちも疲れてるんだよ！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">お母さんも今疲れてるから、少し二人で休もうか</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="iyaiya" data-num="23">
+    <div class="card-num">No.23</div>
+    <div class="card-tag tag-iyaiya">😤 イヤイヤ</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">もう知らない！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">ちょっと距離を置かせて。落ち着いたら戻るね</div></div>
+    </div>
+    <div class="card-note">💡 親が離れることを宣言してOK。「戻る」を伝えることが大切。</div>
+  </div>
+
+  <div class="card" data-cat="iyaiya" data-num="24">
+    <div class="card-num">No.24</div>
+    <div class="card-tag tag-iyaiya">😤 イヤイヤ</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">なんでやらないの！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">やりたくない気持ち、今どのくらい？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="iyaiya" data-num="25">
+    <div class="card-num">No.25</div>
+    <div class="card-tag tag-iyaiya">😤 イヤイヤ</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">ほら泣き止んで</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">泣いていいよ。そばにいるから</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="iyaiya" data-num="26">
+    <div class="card-num">No.26</div>
+    <div class="card-tag tag-iyaiya">😤 イヤイヤ</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">もう！こっちの話聞いてる？</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">今ちゃんと聞いてほしいから、目を見て話していい？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="iyaiya" data-num="27">
+    <div class="card-num">No.27</div>
+    <div class="card-tag tag-iyaiya">😤 イヤイヤ</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">また！？（繰り返すトラブルに）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">こういうことが続いてるね。一緒に考えよう</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="iyaiya" data-num="28">
+    <div class="card-num">No.28</div>
+    <div class="card-tag tag-iyaiya">😤 イヤイヤ</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">靴はこっちでしょ！（選択の否定）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">靴、自分で選んだんだね。今日はそれにしよう</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="iyaiya" data-num="29">
+    <div class="card-num">No.29</div>
+    <div class="card-tag tag-iyaiya">😤 イヤイヤ</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">わがまま言うなら一人でいなさい</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">今は離れて落ち着こう。お母さんはここにいるよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="iyaiya" data-num="30">
+    <div class="card-num">No.30</div>
+    <div class="card-tag tag-iyaiya">😤 イヤイヤ</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">もうやめて！（限界のとき）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">お母さんが今しんどいから、少し待っててくれる？</div></div>
+    </div>
+    <div class="card-note">💡 親自身の限界を正直に伝えることは、感情モデリングになる。</div>
+  </div>
+
+  <!-- ────── カテゴリ3：失敗・ミス ────── -->
+  <div class="section-header" data-cat-header="fail">
+    <div class="section-header-line"></div>
+    <div class="section-title"><span class="section-icon">🌱</span>失敗・ミス場面</div>
+    <div class="section-header-line"></div>
+  </div>
+
+  <div class="card" data-cat="fail" data-num="31">
+    <div class="card-num">No.31</div>
+    <div class="card-tag tag-fail">🌱 失敗</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">だから言ったでしょ！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">あらら。どうなったか、一緒に見よう</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="fail" data-num="32">
+    <div class="card-num">No.32</div>
+    <div class="card-tag tag-fail">🌱 失敗</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">なんで気をつけないの！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">こぼれちゃったね。一緒に拭こう</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="fail" data-num="33">
+    <div class="card-num">No.33</div>
+    <div class="card-tag tag-fail">🌱 失敗</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">ちゃんとやりなさいって言ったでしょ</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">うまくいかなかったね。次はどうしようか？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="fail" data-num="34">
+    <div class="card-num">No.34</div>
+    <div class="card-tag tag-fail">🌱 失敗</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">だから失敗するんだよ</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">うまくいかなかったね。でも挑戦したこと、それがすごかったよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="fail" data-num="35">
+    <div class="card-num">No.35</div>
+    <div class="card-tag tag-fail">🌱 失敗</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">なんで壊したの！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">壊れちゃったね。わざとじゃないよね、大丈夫だよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="fail" data-num="36">
+    <div class="card-num">No.36</div>
+    <div class="card-tag tag-fail">🌱 失敗</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">なんで謝らないの</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">どんな気持ちか、言葉にできる？</div></div>
+    </div>
+    <div class="card-note">💡 強要した謝りは共感力を育てない。自発的な「ごめんね」を待つ。</div>
+  </div>
+
+  <div class="card" data-cat="fail" data-num="37">
+    <div class="card-num">No.37</div>
+    <div class="card-tag tag-fail">🌱 失敗</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">もっとちゃんとやれたはずなのに</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">今回はここが難しかったね。次はどうしようか</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="fail" data-num="38">
+    <div class="card-num">No.38</div>
+    <div class="card-tag tag-fail">🌱 失敗</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">やっぱりできないじゃない</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">今日は難しかったね。また挑戦できるよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="fail" data-num="39">
+    <div class="card-num">No.39</div>
+    <div class="card-tag tag-fail">🌱 失敗</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">みんなできてるのに</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">あなたにはあなたのペースがあるよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="fail" data-num="40">
+    <div class="card-num">No.40</div>
+    <div class="card-tag tag-fail">🌱 失敗</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">信じられない（あきれる）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">びっくりしちゃった。どうしてこうなったか教えて</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="fail" data-num="41">
+    <div class="card-num">No.41</div>
+    <div class="card-tag tag-fail">🌱 失敗</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">なんでそんなことをしたの！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">何をしようとしてたの？教えて</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="fail" data-num="42">
+    <div class="card-num">No.42</div>
+    <div class="card-tag tag-fail">🌱 失敗</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">もう任せられない</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">一緒にやってみようか。どこからにする？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="fail" data-num="43">
+    <div class="card-num">No.43</div>
+    <div class="card-tag tag-fail">🌱 失敗</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">（失敗後に沈黙・無反応）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">残念だったね。どこが難しかったか、教えてくれる？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="fail" data-num="44">
+    <div class="card-num">No.44</div>
+    <div class="card-tag tag-fail">🌱 失敗</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">あー、惜しかったね（軽く流す）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">あそこで踏ん張ってたの、ちゃんと見てたよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="fail" data-num="45">
+    <div class="card-num">No.45</div>
+    <div class="card-tag tag-fail">🌱 失敗</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">また同じ失敗して</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">ここがまだ難しいんだね。どうしたら変わると思う？</div></div>
+    </div>
+  </div>
+
+  <!-- ────── カテゴリ4：褒める ────── -->
+  <div class="section-header" data-cat-header="praise">
+    <div class="section-header-line"></div>
+    <div class="section-title"><span class="section-icon">🌸</span>褒める場面（プロセス褒め・存在承認）</div>
+    <div class="section-header-line"></div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="46">
+    <div class="card-num">No.46</div>
+    <div class="card-tag tag-praise">🌸 褒める</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ 結果褒め（卒業したいフレーズ）</div><div class="phrase-before">すごい！（漠然と）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ プロセス褒め</div><div class="phrase-after">何度も試したんだね。その粘り強さがすごかった</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="47">
+    <div class="card-num">No.47</div>
+    <div class="card-tag tag-praise">🌸 褒める</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ 結果褒め（卒業したいフレーズ）</div><div class="phrase-before">天才だね！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ プロセス褒め</div><div class="phrase-after">自分で考えてたの、ちゃんと見てたよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="48">
+    <div class="card-num">No.48</div>
+    <div class="card-tag tag-praise">🌸 褒める</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ 結果褒め（卒業したいフレーズ）</div><div class="phrase-before">えらいね！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ プロセス褒め</div><div class="phrase-after">最後までやりきったね。どんな気持ち？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="49">
+    <div class="card-num">No.49</div>
+    <div class="card-tag tag-praise">🌸 褒める</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ 結果褒め（卒業したいフレーズ）</div><div class="phrase-before">上手！（できた結果だけ見る）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ プロセス褒め</div><div class="phrase-after">ここの部分、昨日よりずっとうまくなったね</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="50">
+    <div class="card-num">No.50</div>
+    <div class="card-tag tag-praise">🌸 褒める</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ 結果褒め（卒業したいフレーズ）</div><div class="phrase-before">よくできました（作品・成果を褒める）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ プロセス褒め</div><div class="phrase-after">こんな工夫、誰が考えたの？面白いね！</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="51">
+    <div class="card-num">No.51</div>
+    <div class="card-tag tag-praise">🌸 褒める</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ 結果褒め（卒業したいフレーズ）</div><div class="phrase-before">賢いね</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ プロセス褒め</div><div class="phrase-after">諦めずにもう一回やってみたね。それが大事だよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="52">
+    <div class="card-num">No.52</div>
+    <div class="card-tag tag-praise">🌸 褒める</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ 結果褒め（卒業したいフレーズ）</div><div class="phrase-before">さすが！（漠然と）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ プロセス褒め</div><div class="phrase-after">難しかったのに、自分でやりきったね</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="53">
+    <div class="card-num">No.53</div>
+    <div class="card-tag tag-praise">🌸 褒める</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ 結果褒め（卒業したいフレーズ）</div><div class="phrase-before">お兄ちゃん（お姉ちゃん）みたいにできたね</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ プロセス褒め</div><div class="phrase-after">あなたなりのやり方で、ちゃんとできたね</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="54">
+    <div class="card-num">No.54</div>
+    <div class="card-tag tag-praise">🌸 存在承認</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">（できたときだけ褒める）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 存在承認</div><div class="phrase-after">できてもできなくても、あなたはあなただよ</div></div>
+    </div>
+    <div class="card-note">💡 プロセス褒めも「何かをしたから」の条件つき。存在承認は条件なし。</div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="55">
+    <div class="card-num">No.55</div>
+    <div class="card-tag tag-praise">🌸 存在承認</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">（何もしていないとき、何も言わない）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 存在承認</div><div class="phrase-after">あなたがそこにいてくれるだけで、お母さん嬉しいな</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="56">
+    <div class="card-num">No.56</div>
+    <div class="card-tag tag-praise">🌸 存在承認</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">（一緒にいるだけの時間に何も言わない）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 存在承認</div><div class="phrase-after">こうやって隣にいるの、好きだよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="57">
+    <div class="card-num">No.57</div>
+    <div class="card-tag tag-praise">🌸 存在承認</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">頑張れない日の子どもに、何も言えない</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 存在承認</div><div class="phrase-after">頑張れない日があっても、大好きは変わらない</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="58">
+    <div class="card-num">No.58</div>
+    <div class="card-tag tag-praise">🌸 存在承認</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">まあ、よかったんじゃない（軽く流す）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 存在承認＋プロセス褒め</div><div class="phrase-after">頑張ってたこと、ちゃんとわかってるよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="59">
+    <div class="card-num">No.59</div>
+    <div class="card-tag tag-praise">🌸 存在承認</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">今日も言うこと聞かなかったね（寝る前）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 存在承認</div><div class="phrase-after">今日もここにいてくれてよかった。大好きだよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="60">
+    <div class="card-num">No.60</div>
+    <div class="card-tag tag-praise">🌸 存在承認</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">怒った後、何も言えずにいる</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 存在承認（修復）</div><div class="phrase-after">さっきは怒鳴ってごめんね。あなたのことが大事だから</div></div>
+    </div>
+    <div class="card-note">💡「破壊と修復」が子どもに「感情は回復できる」ということを教える。</div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="61">
+    <div class="card-num">No.61</div>
+    <div class="card-tag tag-praise">🌸 褒める</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">いい子だね（行動とセット）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ プロセス褒め</div><div class="phrase-after">さっき〇〇してくれたの、見てたよ。ありがとう</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="62">
+    <div class="card-num">No.62</div>
+    <div class="card-tag tag-praise">🌸 存在承認</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">（疲れて何も言えない夜）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 存在承認</div><div class="phrase-after">今日もあなたがいてくれて、お母さん嬉しかったよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="63">
+    <div class="card-num">No.63</div>
+    <div class="card-tag tag-praise">🌸 存在承認</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">もっとできたはずなのに（落ち込んでいる子に）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 存在承認</div><div class="phrase-after">うまくいかない日もあるよ。あなたはあなただよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="64">
+    <div class="card-num">No.64</div>
+    <div class="card-tag tag-praise">🌸 存在承認</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">（褒めるタイミングをいつも逃してしまう）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 存在承認</div><div class="phrase-after">さっきの〇〇、ずっと気になってたんだけど、あれよかったよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="praise" data-num="65">
+    <div class="card-num">No.65</div>
+    <div class="card-tag tag-praise">🌸 存在承認</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">（特に何もない日、何も言わない）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 存在承認</div><div class="phrase-after">生まれてきてくれてありがとう</div></div>
+    </div>
+    <div class="card-note">💡 これだけは、どんな日でも。眠る前に言うと特に強く脳に刻まれる。</div>
+  </div>
+
+  <!-- ────── カテゴリ5：感情爆発 ────── -->
+  <div class="section-header" data-cat-header="emotion">
+    <div class="section-header-line"></div>
+    <div class="section-title"><span class="section-icon">💜</span>感情が爆発している場面</div>
+    <div class="section-header-line"></div>
+  </div>
+
+  <div class="card" data-cat="emotion" data-num="66">
+    <div class="card-num">No.66</div>
+    <div class="card-tag tag-emotion">💜 感情</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">泣き止みなさい！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">泣いていいよ。ここにいるから</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="emotion" data-num="67">
+    <div class="card-num">No.67</div>
+    <div class="card-tag tag-emotion">💜 感情</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">なんでそんなに怒るの！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">すごく怒ってるね。何があったか教えてくれる？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="emotion" data-num="68">
+    <div class="card-num">No.68</div>
+    <div class="card-tag tag-emotion">💜 感情</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">そのくらいで泣かない！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">痛かったね。悲しかったね。それは泣くよね</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="emotion" data-num="69">
+    <div class="card-num">No.69</div>
+    <div class="card-tag tag-emotion">💜 感情</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">なんでそんなに大げさなの</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">それがすごく嫌だったんだね</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="emotion" data-num="70">
+    <div class="card-num">No.70</div>
+    <div class="card-tag tag-emotion">💜 感情</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">いい加減落ち着いて！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">まず深呼吸しよう。一緒にやってみる？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="emotion" data-num="71">
+    <div class="card-num">No.71</div>
+    <div class="card-tag tag-emotion">💜 感情</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">そんなことで傷つくの？</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">それは傷ついたね。そう感じたことは正しいよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="emotion" data-num="72">
+    <div class="card-num">No.72</div>
+    <div class="card-tag tag-emotion">💜 感情</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">もういい、どうせわからない（子どもが）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">うまく言えないんだね。ゆっくりでいいよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="emotion" data-num="73">
+    <div class="card-num">No.73</div>
+    <div class="card-tag tag-emotion">💜 感情</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">また気分屋になってる</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">今日はしんどい日だね。そういう日もあるよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="emotion" data-num="74">
+    <div class="card-num">No.74</div>
+    <div class="card-tag tag-emotion">💜 感情</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">ヒステリックにならないで</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">気持ちが爆発しそうなんだね。出していいよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="emotion" data-num="75">
+    <div class="card-num">No.75</div>
+    <div class="card-tag tag-emotion">💜 感情</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">そんな顔しない</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">悲しい顔してるね。何があった？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="emotion" data-num="76">
+    <div class="card-num">No.76</div>
+    <div class="card-tag tag-emotion">💜 感情</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">いつまでも引きずって</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">まだ悲しいんだね。それだけ大事なことだったんだね</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="emotion" data-num="77">
+    <div class="card-num">No.77</div>
+    <div class="card-tag tag-emotion">💜 感情</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">わがまま言って（欲しいものがある）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">それが欲しかったんだね。気持ちはわかるよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="emotion" data-num="78">
+    <div class="card-num">No.78</div>
+    <div class="card-tag tag-emotion">💜 感情</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">なんでそんな言い方するの！（傷ついたとき）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">その言葉、お母さん少し傷ついた。どんな気持ちで言ったか教えて？</div></div>
+    </div>
+    <div class="card-note">💡 親自身の感情を正直に伝えることが、子どもの感情理解を育てる。</div>
+  </div>
+
+  <div class="card" data-cat="emotion" data-num="79">
+    <div class="card-num">No.79</div>
+    <div class="card-tag tag-emotion">💜 感情</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">（子どもが泣き止まないとき、焦って何も言えない）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">（黙って隣に座る）そばにいるよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="emotion" data-num="80">
+    <div class="card-num">No.80</div>
+    <div class="card-tag tag-emotion">💜 感情</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">緊張しないで（発表前など）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">ドキドキするね。それは大事なことだから当たり前だよ</div></div>
+    </div>
+  </div>
+
+  <!-- ────── カテゴリ6：きょうだい・友達 ────── -->
+  <div class="section-header" data-cat-header="trouble">
+    <div class="section-header-line"></div>
+    <div class="section-title"><span class="section-icon">🤝</span>きょうだい・友達トラブル</div>
+    <div class="section-header-line"></div>
+  </div>
+
+  <div class="card" data-cat="trouble" data-num="81">
+    <div class="card-num">No.81</div>
+    <div class="card-tag tag-trouble">🤝 トラブル</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">お兄ちゃんでしょ、我慢しなさい</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">あなたも悔しかったよね。どうしたかったか教えて</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="trouble" data-num="82">
+    <div class="card-num">No.82</div>
+    <div class="card-tag tag-trouble">🤝 トラブル</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">なんで貸してあげないの！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">まだ使いたかったんだね。いつなら貸せそう？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="trouble" data-num="83">
+    <div class="card-num">No.83</div>
+    <div class="card-tag tag-trouble">🤝 トラブル</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">叩いたらダメ！（手が出たとき）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">手が出ちゃったね。言葉でどう言えばよかったと思う？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="trouble" data-num="84">
+    <div class="card-num">No.84</div>
+    <div class="card-tag tag-trouble">🤝 トラブル</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">仲良くしなさい！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">今は難しいね。少し離れて、落ち着いたらまた一緒にいよう</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="trouble" data-num="85">
+    <div class="card-num">No.85</div>
+    <div class="card-tag tag-trouble">🤝 トラブル</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">どっちが悪いの！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">二人とも悲しかったんだね。何があったか順番に聞かせて</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="trouble" data-num="86">
+    <div class="card-num">No.86</div>
+    <div class="card-tag tag-trouble">🤝 トラブル</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">お友達に謝りなさい！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">〇〇ちゃんはどんな気持ちだったと思う？</div></div>
+    </div>
+    <div class="card-note">💡 他者の視点を想像させることが共感力の練習。謝罪の強要は避ける。</div>
+  </div>
+
+  <div class="card" data-cat="trouble" data-num="87">
+    <div class="card-num">No.87</div>
+    <div class="card-tag tag-trouble">🤝 トラブル</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">意地悪しないで！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">そのとき、どんな気持ちだったの？教えて</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="trouble" data-num="88">
+    <div class="card-num">No.88</div>
+    <div class="card-tag tag-trouble">🤝 トラブル</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">またあの子と喧嘩したの？</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">今日は何があったの？話して</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="trouble" data-num="89">
+    <div class="card-num">No.89</div>
+    <div class="card-tag tag-trouble">🤝 トラブル</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">妹・弟のくせに生意気</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">そう言いたい気持ちがあったんだね。どうして？</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="trouble" data-num="90">
+    <div class="card-num">No.90</div>
+    <div class="card-tag tag-trouble">🤝 トラブル</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">なんでそんなことしたの！（トラブル後）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">何をしたかったの？教えて。それから一緒に考えよう</div></div>
+    </div>
+  </div>
+
+  <!-- ────── カテゴリ7：寝る前・日常 ────── -->
+  <div class="section-header" data-cat-header="night">
+    <div class="section-header-line"></div>
+    <div class="section-title"><span class="section-icon">🌙</span>寝る前・日常のひとこと</div>
+    <div class="section-header-line"></div>
+  </div>
+
+  <div class="card" data-cat="night" data-num="91">
+    <div class="card-num">No.91</div>
+    <div class="card-tag tag-night">🌙 寝る前</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">早く寝なさい！</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">今日一番楽しかったこと、ひとつ教えて。それから寝よう</div></div>
+    </div>
+    <div class="card-note">💡「スリーグッドシングス」。眠る前のポジティブな記憶は睡眠中に強く定着する。</div>
+  </div>
+
+  <div class="card" data-cat="night" data-num="92">
+    <div class="card-num">No.92</div>
+    <div class="card-tag tag-night">🌙 寝る前</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">（何も言わずに電気を消す）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">今日もここにいてくれてよかった。大好きだよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="night" data-num="93">
+    <div class="card-num">No.93</div>
+    <div class="card-tag tag-night">🌙 寝る前</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">今日も言うこと聞かなかったね（寝る前に振り返る）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">今日、〇〇できてたの、見てたよ。よかったね</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="night" data-num="94">
+    <div class="card-num">No.94</div>
+    <div class="card-tag tag-night">🌙 寝る前</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">（怒って終わった日、何も言えない）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">さっきは怒鳴っちゃったね、ごめん。あなたのことは大好きだよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="night" data-num="95">
+    <div class="card-num">No.95</div>
+    <div class="card-tag tag-night">🌙 寝る前</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">（忙しくて一言も話せなかった日）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">今日ゆっくりできなかったけど、いつも気にかけてるよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="night" data-num="96">
+    <div class="card-num">No.96</div>
+    <div class="card-tag tag-night">🌙 寝る前</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">（子どもが落ち込んでいる夜、何を言えばいいかわからない）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">うまくいかない日もあるよ。明日があるよ</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="night" data-num="97">
+    <div class="card-num">No.97</div>
+    <div class="card-tag tag-night">🌙 日常</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">今日どうだった？（毎日同じ問い）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">今日、一番印象に残ったことは何？</div></div>
+    </div>
+    <div class="card-note">💡 オープンクエスチョンに変えるだけで、子どもの思考が動き始める。</div>
+  </div>
+
+  <div class="card" data-cat="night" data-num="98">
+    <div class="card-num">No.98</div>
+    <div class="card-tag tag-night">🌙 日常</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">なんで話してくれないの（子どもが黙るとき）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">話したくないときは話さなくていいよ。そばにいるから</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="night" data-num="99">
+    <div class="card-num">No.99</div>
+    <div class="card-tag tag-night">🌙 日常</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">（ながら育児で、子どもの話をちゃんと聞けなかった）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">さっきの話、もう一回聞かせて。ちゃんと聞きたい</div></div>
+    </div>
+  </div>
+
+  <div class="card" data-cat="night" data-num="100">
+    <div class="card-num">No.100</div>
+    <div class="card-tag tag-night">🌙 寝る前</div>
+    <div class="phrase-block">
+      <div class="before-block"><div class="phrase-label">❌ やめたいフレーズ</div><div class="phrase-before">（どんな日も、言葉にできずにいる）</div></div>
+      <div class="arrow">→</div>
+      <div class="after-block"><div class="phrase-label">✅ 言い換えフレーズ</div><div class="phrase-after">生まれてきてくれてありがとう。おやすみ</div></div>
+    </div>
+    <div class="card-note">💡 これだけは、毎晩。どんな日であっても。</div>
+  </div>
+
+  <div class="no-results" id="noResults">🔍 該当するフレーズが見つかりませんでした</div>
+
+</div>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+  const headers = document.querySelectorAll('[data-cat-header]');
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const searchInput = document.getElementById('searchInput');
+  const resultCount = document.getElementById('resultCount');
+  const noResults = document.getElementById('noResults');
+
+  let currentCat = 'all';
+  let currentSearch = '';
+
+  function filterCards() {
+    let visible = 0;
+
+    cards.forEach(card => {
+      const cat = card.dataset.cat;
+      const text = card.textContent;
+      const catMatch = currentCat === 'all' || cat === currentCat;
+      const searchMatch = currentSearch === '' || text.includes(currentSearch);
+      const show = catMatch && searchMatch;
+      card.classList.toggle('hidden', !show);
+      if (show) visible++;
+    });
+
+    // header visibility
+    headers.forEach(h => {
+      const cat = h.dataset.catHeader;
+      const anyVisible = currentCat === 'all' || currentCat === cat;
+      const anyMatchInCat = [...cards].some(c => c.dataset.cat === cat && !c.classList.contains('hidden'));
+      h.style.display = (anyVisible && anyMatchInCat) ? 'flex' : 'none';
+    });
+
+    resultCount.textContent = visible + '件 表示中';
+    noResults.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCat = btn.dataset.cat;
+      filterCards();
+    });
+  });
+
+  searchInput.addEventListener('input', e => {
+    currentSearch = e.target.value.trim();
+    filterCards();
+  });
+</script>
+</body>
+</html>
